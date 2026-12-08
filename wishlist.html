@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f8ff">
+  <title>Wishlist · Keuangan Sann</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="brand-row"><p class="label"></p><span class="live-tag">tabungan pribadi</span></div>
+      <div class="title-row">
+        <img class="app-logo" src="/icons/logo.png" width="48" height="48" alt="Logo Keuangan Sann">
+        <div class="title-text"><h1>Wishlist &amp; Target</h1>
+        <p class="subtitle">Pantau progres tabungan untuk barang dan target kamu.</p></div>
+      </div>
+    </header>
+
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a class="nav-link" href="/">Dashboard</a>
+      <a class="nav-link active" href="/wishlist" aria-current="page">Wishlist</a>
+    </nav>
+
+    <section class="view dashboard-view">
+      <section class="stats">
+        <div class="stat income-stat"><span>sisa uang bebas</span><strong id="free">Rp0</strong></div>
+        <div class="stat expense-stat"><span>total ditabung</span><strong id="saved">Rp0</strong></div>
+      </section>
+      <section class="transactions recent-transactions">
+        <div class="section-header"><div><p class="eyebrow">TABUNGAN</p><h2>Daftar Wishlist &amp; Target</h2></div><div class="header-actions"><button type="button" id="refreshButton" class="refresh-button" aria-label="Refresh">↻</button></div></div>
+        <div id="goalList" class="goal-list"><div class="loading">Memuat wishlist...</div></div>
+      </section>
+      <p class="bot-note"><span class="wa-mark">San</span><span><strong>Setiap Langkah Membawa Lebih Dekat ke Tujuan.</strong><br>Mulai dari sekarang, wujudkan target satu per satu.</span></p>
+    </section>
+  </main>
+  <div id="lightbox" class="lightbox" hidden><img alt=""></div>
+  <script src="/wishlist.js"></script>
+</body>
+</html>

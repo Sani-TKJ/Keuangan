@@ -32,6 +32,7 @@ async function loadSummary(month = "") {
   const result = await getJSON(`/api/summary?${params}`); const data = result.data || {};
   document.getElementById("balance").textContent = rupiah(data.balance);
   document.getElementById("income").textContent = rupiah(data.income);
+  document.getElementById("savings").textContent = rupiah(data.savings);
   document.getElementById("incomeStat").textContent = rupiah(data.income);
   document.getElementById("expense").textContent = rupiah(data.expense);
   if (result.monthly && result.monthly.month === currentMonthValue) {
