@@ -57,10 +57,14 @@ export default async function handler(req, res) {
     const allTime = await totalsForUser(userId);
     const income = Number(allTime.income);
     const expense = Number(allTime.expense);
+    // Uang yang dialokasikan ke wishlist/target tidak lagi dihitung sebagai sisa uang
+    const [sv] = await sql`SELECT COALESCE(SUM(amount), 0) AS saved FROM savings WHERE user_id = ${userId}`;
+    const savings = Number(sv.saved);
     const data = {
-      balance: income - expense,
+      balance: income - expense - savings,
       income,
-      expense
+      expense,
+      savings
     };
 
     const response = { success: true, data };
